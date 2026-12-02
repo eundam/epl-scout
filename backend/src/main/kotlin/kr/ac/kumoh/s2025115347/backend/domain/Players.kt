@@ -20,5 +20,9 @@ class Player(
     var rating: Int,
 
     @Column(columnDefinition = "TEXT")
-    var report: String
+    var report: String,
+
+
+    @Column(length = 500)
+    var imageUrl: String? = null
 )

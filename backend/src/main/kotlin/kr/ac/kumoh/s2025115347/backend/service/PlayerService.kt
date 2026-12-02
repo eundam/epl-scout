@@ -38,6 +38,7 @@ class PlayerService(
         existing.position = request.position
         existing.rating = request.rating
         existing.report = request.report
+        existing.imageUrl = request.imageUrl
 
         return PlayerResponse.from(playerRepository.save(existing))
     }

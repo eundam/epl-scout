@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.Size
 import kr.ac.kumoh.s2025115347.backend.domain.Player
 import java.time.OffsetDateTime
 import java.util.*
@@ -31,7 +32,11 @@ data class CreatePlayerRequest(
 
     @field:NotBlank(message = "평가 내용은 필수입니다.")
     @field:Schema(description = "스카우팅 리포트", example = "25-26 시즌 27골로 득점왕.")
-    val report: String
+    val report: String,
+
+    @field:Size(max = 500)
+    @field:Schema(description = "이미지 경로 또는 URL", example = "/players/haaland.png")
+    val imageUrl: String? = null
 ) {
     fun toEntity() = Player(
         userId = userId,
@@ -39,7 +44,8 @@ data class CreatePlayerRequest(
         team = team,
         position = position,
         rating = rating,
-        report = report
+        report = report,
+        imageUrl = imageUrl
     )
 }
 
@@ -63,7 +69,11 @@ data class UpdatePlayerRequest(
 
     @field:NotBlank
     @field:Schema(example = "21도움으로 리그 도움 신기록.")
-    val report: String
+    val report: String,
+
+    @field:Size(max = 500)
+    @field:Schema(example = "/players/bruno.png")
+    val imageUrl: String? = null
 )
 
 @Schema(description = "선수 응답")
@@ -75,7 +85,8 @@ data class PlayerResponse(
     val team: String,
     val position: String,
     val rating: Int,
-    val report: String
+    val report: String,
+    val imageUrl: String?
 ) {
     companion object {
         fun from(player: Player) = PlayerResponse(
@@ -86,7 +97,8 @@ data class PlayerResponse(
             team = player.team,
             position = player.position,
             rating = player.rating,
-            report = player.report
+            report = player.report,
+            imageUrl = player.imageUrl
         )
     }
 }
