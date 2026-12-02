@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: backend
+  profiles:
+    active: supabase # memory, h2, supabase
+
+springdoc:
+  paths-to-exclude: /scalar/**
+
+scalar:
+  enabled: true
+  url: /v3/api-docs
