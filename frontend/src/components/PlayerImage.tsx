@@ -25,7 +25,7 @@ export default function PlayerImage({ src, alt, className = '' }: Props) {
       alt={alt}
       loading="lazy"
       onError={() => setFailed(true)}
-      className={`object-cover ${className}`}
+      className={`object-cover object-top ${className}`}
     />
   )
 }
