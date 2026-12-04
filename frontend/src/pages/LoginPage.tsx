@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router'
 import { useAuthStore } from '../store/useAuthStore'
 
 export default function LoginPage() {
-  const { signIn, status } = useAuthStore()
+  const { signIn, githubSignIn, status } = useAuthStore()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -23,6 +23,15 @@ export default function LoginPage() {
     } finally { setBusy(false) }
   }
 
+  const handleGithub = async () => {
+    setError('')
+    try {
+      await githubSignIn() // GitHub 화면으로 이동한다
+    } catch (err) {
+      setError((err as Error).message)
+    }
+  }
+
   const input = 'w-full rounded bg-slate-700 px-3 py-2 text-white outline-none'
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-900 p-6">
@@ -35,6 +44,15 @@ export default function LoginPage() {
         <button disabled={busy} className="w-full rounded bg-emerald-600 py-2 font-semibold text-white disabled:opacity-50">
           {busy ? '인증 중…' : '로그인'}
         </button>
+
+        <div className="flex items-center gap-3 text-xs text-slate-500">
+          <span className="h-px flex-1 bg-slate-700" />또는<span className="h-px flex-1 bg-slate-700" />
+        </div>
+
+        <button type="button" onClick={handleGithub} className="w-full rounded bg-slate-950 py-2 font-semibold text-white hover:bg-black">
+          GitHub로 로그인
+        </button>
+
         <p className="text-center text-sm text-slate-400">
           계정이 없나요? <Link to="/signup" className="text-emerald-400">회원가입</Link>
         </p>

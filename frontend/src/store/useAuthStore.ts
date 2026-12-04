@@ -11,6 +11,7 @@ interface AuthState {
   setSession: (s: Session | null) => void
   signUp: (email: string, password: string) => Promise<void>
   signIn: (email: string, password: string) => Promise<void>
+  githubSignIn: () => Promise<void>
   signOut: () => Promise<void>
 }
 
@@ -25,6 +26,15 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
   signIn: async (email, password) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) throw new Error(error.message)
+  },
+  // GitHub 로그인: GitHub 인증 화면으로 이동했다가 redirectTo 주소로 돌아온다.
+  // 돌아오면 아래 onAuthStateChange 가 세션을 감지해 로그인 상태로 바꾼다.
+  githubSignIn: async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'github',
+      options: { redirectTo: window.location.origin },
+    })
     if (error) throw new Error(error.message)
   },
   signOut: async () => { await supabase.auth.signOut() },
