@@ -1,6 +1,6 @@
 import { LogIn } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import AuthShell from '../components/AuthShell'
@@ -11,6 +11,10 @@ import { useAuthStore } from '../store/useAuthStore'
 export default function LoginPage() {
   const { signIn, githubSignIn, status } = useAuthStore()
   const navigate = useNavigate()
+  const location = useLocation()
+  // 다른 화면에서 넘겨 준 안내 문구 (없으면 undefined)
+  const notice = (location.state as { notice?: string } | null)?.notice
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -25,7 +29,13 @@ export default function LoginPage() {
       await signIn(email, password)
       navigate('/')
     } catch (err) {
-      setError((err as Error).message)
+      const msg = (err as Error).message
+      // 인증 메일을 아직 누르지 않았을 때의 영어 오류를 한국어로 안내한다.
+      setError(
+        msg === 'Email not confirmed'
+          ? '이메일 인증이 필요합니다. 받은편지함(스팸함 포함)의 인증 링크를 눌러 주세요.'
+          : msg,
+      )
     } finally { setBusy(false) }
   }
 
@@ -46,6 +56,7 @@ export default function LoginPage() {
       cardDescription="이메일과 비밀번호를 입력해 주세요."
     >
       <form onSubmit={handleSubmit} className="space-y-5">
+        {notice && <Alert><AlertDescription>{notice}</AlertDescription></Alert>}
         <EmailField value={email} onChange={setEmail} />
         <PasswordField value={password} onChange={setPassword} />
         {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
