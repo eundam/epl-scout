@@ -13,7 +13,7 @@ export default function PlayerImage({ src, alt, className = '' }: Props) {
   // 경로가 없거나 로딩에 실패하면 대체 아이콘을 보여준다.
   if (!src || failed) {
     return (
-      <div className={`flex items-center justify-center bg-slate-700 text-5xl ${className}`}>
+      <div className={`flex items-center justify-center bg-muted text-5xl ${className}`}>
         ⚽
       </div>
     )

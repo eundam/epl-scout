@@ -1,5 +1,8 @@
+import { LogOut, Plus } from 'lucide-react'
 import { Link, Outlet } from 'react-router'
+import { Button } from '@/components/ui/button'
 import { useAuthStore } from '../store/useAuthStore'
+import BrandLogo from './BrandLogo'
 
 // 상단 헤더는 고정하고, 아래 영역(Outlet)에 라우트별 페이지를 표시한다.
 export default function Layout() {
@@ -8,20 +11,25 @@ export default function Layout() {
   const signOut = useAuthStore((s) => s.signOut)
 
   return (
-    <div className="min-h-screen bg-slate-900">
-      <header className="flex items-center justify-between bg-slate-950 px-6 py-4">
-        <Link to="/" className="text-xl font-bold text-emerald-400">⚽ EPL 선수 평가</Link>
-        <div className="flex items-center gap-3 text-sm text-slate-300">
-          <span>{user?.email}</span>
-          <Link to="/players/new" className="rounded bg-emerald-600 px-4 py-2 text-white">
-            선수 등록
-          </Link>
-          <button onClick={signOut} className="rounded bg-slate-700 px-3 py-2">
-            로그아웃
-          </button>
+    <div className="relative min-h-screen overflow-hidden bg-background">
+      <div className="pointer-events-none absolute -top-40 left-1/4 size-[36rem] rounded-full bg-violet-600/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-48 right-0 size-[34rem] rounded-full bg-emerald-500/10 blur-3xl" />
+
+      <header className="sticky top-0 z-10 border-b border-white/5 bg-background/70 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+          <BrandLogo to="/" />
+          <div className="flex items-center gap-3">
+            <span className="hidden text-sm text-muted-foreground sm:inline">{user?.email}</span>
+            <Button asChild size="sm" className="rounded-full">
+              <Link to="/players/new"><Plus /> 선수 등록</Link>
+            </Button>
+            <Button variant="outline" size="sm" className="rounded-full" onClick={signOut}>
+              <LogOut /> 로그아웃
+            </Button>
+          </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl p-6">
+      <main className="relative z-10 mx-auto max-w-6xl p-6">
         <Outlet />
       </main>
     </div>

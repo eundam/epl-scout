@@ -1,5 +1,11 @@
+import { LogIn } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import AuthShell from '../components/AuthShell'
+import { EmailField, OrDivider, PasswordField } from '../components/AuthFields'
+import GithubIcon from '../components/GithubIcon'
 import { useAuthStore } from '../store/useAuthStore'
 
 export default function LoginPage() {
@@ -32,31 +38,28 @@ export default function LoginPage() {
     }
   }
 
-  const input = 'w-full rounded bg-slate-700 px-3 py-2 text-white outline-none'
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900 p-6">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 rounded-xl bg-slate-800 p-8 shadow-lg">
-        <h1 className="text-center text-2xl font-bold text-emerald-400">⚽ EPL 선수 평가</h1>
-        <p className="text-center text-slate-400">로그인</p>
-        <input className={input} type="email" placeholder="이메일" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <input className={input} type="password" placeholder="비밀번호" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        {error && <p className="text-sm text-red-400">{error}</p>}
-        <button disabled={busy} className="w-full rounded bg-emerald-600 py-2 font-semibold text-white disabled:opacity-50">
-          {busy ? '인증 중…' : '로그인'}
-        </button>
-
-        <div className="flex items-center gap-3 text-xs text-slate-500">
-          <span className="h-px flex-1 bg-slate-700" />또는<span className="h-px flex-1 bg-slate-700" />
-        </div>
-
-        <button type="button" onClick={handleGithub} className="w-full rounded bg-slate-950 py-2 font-semibold text-white hover:bg-black">
-          GitHub로 로그인
-        </button>
-
-        <p className="text-center text-sm text-slate-400">
-          계정이 없나요? <Link to="/signup" className="text-emerald-400">회원가입</Link>
+    <AuthShell
+      title="다시 만나 반가워요"
+      subtitle="스카우팅 노트로 돌아와 오늘의 선수를 기록해 보세요."
+      cardTitle="계정으로 로그인"
+      cardDescription="이메일과 비밀번호를 입력해 주세요."
+    >
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <EmailField value={email} onChange={setEmail} />
+        <PasswordField value={password} onChange={setPassword} />
+        {error && <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
+        <Button type="submit" size="lg" className="w-full rounded-xl" disabled={busy}>
+          <LogIn /> {busy ? '인증 중…' : '로그인'}
+        </Button>
+        <OrDivider />
+        <Button type="button" variant="outline" size="lg" className="w-full rounded-xl" onClick={handleGithub}>
+          <GithubIcon className="size-4" /> GitHub로 계속하기
+        </Button>
+        <p className="text-center text-sm text-muted-foreground">
+          계정이 없으신가요? <Link to="/signup" className="font-semibold text-foreground underline underline-offset-4">회원가입</Link>
         </p>
       </form>
-    </div>
+    </AuthShell>
   )
 }
